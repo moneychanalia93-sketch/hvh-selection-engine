@@ -1,16 +1,10 @@
-# hvh-selection-engine
+# High-volume hiring simulation
 
-A high-volume, automated candidate selection pipeline in pure Python (standard library only).
+A Python pipeline ingests synthetic job applications, scores them in background workers and builds a shortlist. The jobs and scoring rules are fictional.
 
-Applications come in through an HTTP API, wait in a durable queue, get an explainable score from worker
-threads, move through an enforced lifecycle, and are ranked into a top-K shortlist per job. A fairness audit
-then checks the outcome with the four-fifths (80%) rule.
+[Top-k selection](hvh/ranking.py) keeps only k candidates in a heap and resolves ties in input order. The [recovery tests](tests/test_crash_recovery.py) exercise a different failure mode. If a worker loses its lease, it must be unable to commit a stale result.
 
-The point of the project is the engineering underneath: idempotent ingestion, a crash-safe work queue,
-concurrency that is proven correct by tests, measured performance, and honest trade-offs.
-
-**All data is synthetic. The scoring rules and jobs are fictional examples. The fairness audit is a screening
-heuristic, not legal advice.**
+The fairness audit is a screening heuristic. Its results cannot establish discrimination or legal compliance.
 
 ## What it shows
 
